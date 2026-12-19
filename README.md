@@ -43,3 +43,5 @@ do tracker e diferencie decisões da reunião de propostas para revisão.
 1. **Identidade.** A fala inicial de Marcos sugeria extrair o cliente do token. A correção de Larissa às 09:32 e o tipo de usuário em auth.middleware mostraram que o cadastro precisa indicar o cliente. O FDD registra separadamente a autorização de acesso a esse cliente.
 2. **Retentativas.** Ao traduzir a ata em teste de fronteira, cinco intervalos exigiriam seis chamadas contando a inicial. Mantivemos os números da reunião e abrimos a definição da contagem para revisão, sem fixar uma sexta chamada como requisito.
 3. **Ordem.** O processamento inicial por criação com um único worker deixa uma lacuna quando o evento mais antigo está em retry. O FDD separa essa situação da garantia de ordem global descartada na reunião.
+
+O avaliador independente conferiu o enunciado, o código e uma amostra do tracker. O cruzamento das fontes foi ajustado após o parecer. Veja as [evidências de validação](docs/VALIDACAO.md).

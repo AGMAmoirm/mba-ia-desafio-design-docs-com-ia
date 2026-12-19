@@ -10,7 +10,7 @@ Os IDs RF, RN, OBJ e EX correspondem aos itens do PRD. As linhas da RFC e do FDD
 | ADR-004 | [docs/adrs/ADR-004-entrega-e-deduplicacao.md](adrs/ADR-004-entrega-e-deduplicacao.md) | Decisão | Identificar reentregas pelo UUID do evento | TRANSCRICAO | [09:25] Diego |
 | ADR-005 | [docs/adrs/ADR-005-worker-separado.md](adrs/ADR-005-worker-separado.md) | Decisão | Consultar a outbox em um processo independente | TRANSCRICAO | [09:11] Diego |
 | ADR-006 | [docs/adrs/ADR-006-padroes-do-oms.md](adrs/ADR-006-padroes-do-oms.md) | Decisão | Estender os padrões de módulo do OMS | TRANSCRICAO | [09:30] Larissa |
-| RF01 | [docs/PRD.md](PRD.md) | Requisito funcional | Cadastrar um destino HTTPS para um cliente indicado na requisição autenticada. Devolver o segredo gerado pelo OMS na criação. | TRANSCRICAO | [09:31] Marcos |
+| RF01 | [docs/PRD.md](PRD.md) | Requisito funcional | Gerar o segredo no OMS e devolvê-lo ao cadastrar o destino | TRANSCRICAO | [09:31] Marcos |
 | RF02 | [docs/PRD.md](PRD.md) | Requisito funcional | Editar o cadastro e os status de interesse de cada destino. | TRANSCRICAO | [09:33] Bruno |
 | RF03 | [docs/PRD.md](PRD.md) | Requisito funcional | Remover uma inscrição quando o cliente encerrar a integração. | TRANSCRICAO | [09:33] Bruno |
 | RF04 | [docs/PRD.md](PRD.md) | Requisito funcional | Listar as inscrições de um cliente para que ele confira sua configuração. | TRANSCRICAO | [09:33] Bruno |
@@ -51,7 +51,7 @@ Os IDs RF, RN, OBJ e EX correspondem aos itens do PRD. As linhas da RFC e do FDD
 | FDD-5 | [docs/FDD.md](FDD.md) | Especificação | Índices e lote pequeno | TRANSCRICAO | [09:08] Diego |
 | FDD-6 | [docs/FDD.md](FDD.md) | Especificação | Polling de 2 s | TRANSCRICAO | [09:09] Diego |
 | FDD-7 | [docs/FDD.md](FDD.md) | Especificação | Timeout de 10 s | TRANSCRICAO | [09:42] Diego |
-| FDD-8 | [docs/FDD.md](FDD.md) | Especificação | Intervalos e contagem | TRANSCRICAO | [09:17] Diego |
+| FDD-8 | [docs/FDD.md](FDD.md) | Especificação | Progressão das cinco esperas | TRANSCRICAO | [09:17] Diego |
 | FDD-9 | [docs/FDD.md](FDD.md) | Especificação | Persistência na DLQ e replay | TRANSCRICAO | [09:18] Diego |
 | FDD-10 | [docs/FDD.md](FDD.md) | Especificação | Auditoria e ADMIN | TRANSCRICAO | [09:36] Sofia |
 | FDD-11 | [docs/FDD.md](FDD.md) | Especificação | Criar destino | TRANSCRICAO | [09:31] Marcos |
@@ -68,7 +68,7 @@ Os IDs RF, RN, OBJ e EX correspondem aos itens do PRD. As linhas da RFC e do FDD
 | FDD-22 | [docs/FDD.md](FDD.md) | Especificação | Prisma por processo | TRANSCRICAO | [09:30] Bruno |
 | FDD-23 | [docs/FDD.md](FDD.md) | Especificação | CRUD autenticado | TRANSCRICAO | [09:37] Sofia |
 | FDD-24 | [docs/FDD.md](FDD.md) | Especificação | Somente outbound | TRANSCRICAO | [09:02] Marcos |
-| FDD-25 | [docs/FDD.md](FDD.md) | Especificação | Tracing proposto a partir da identidade do evento | TRANSCRICAO | [09:25] Diego |
+| FDD-25 | [docs/FDD.md](FDD.md) | Proposta de observabilidade | Correlacionar etapas pelo ID é proposta do FDD; a fala fundamenta somente o UUID para deduplicação | TRANSCRICAO | [09:25] Diego |
 | COD-1 | [docs/FDD.md](FDD.md) | Integração | order.service.ts | CODIGO | [src/modules/orders/order.service.ts](../src/modules/orders/order.service.ts) |
 | COD-2 | [docs/FDD.md](FDD.md) | Integração | order.status.ts | CODIGO | [src/modules/orders/order.status.ts](../src/modules/orders/order.status.ts) |
 | COD-3 | [docs/FDD.md](FDD.md) | Integração | schema.prisma | CODIGO | [prisma/schema.prisma](../prisma/schema.prisma) |
@@ -79,3 +79,6 @@ Os IDs RF, RN, OBJ e EX correspondem aos itens do PRD. As linhas da RFC e do FDD
 | COD-8 | [docs/FDD.md](FDD.md) | Integração | app.ts | CODIGO | [src/app.ts](../src/app.ts) |
 | COD-9 | [docs/FDD.md](FDD.md) | Integração | index.ts | CODIGO | [src/shared/logger/index.ts](../src/shared/logger/index.ts) |
 | COD-10 | [docs/FDD.md](FDD.md) | Integração | order.controller.ts | CODIGO | [src/modules/orders/order.controller.ts](../src/modules/orders/order.controller.ts) |
+| FDD-26 | [docs/FDD.md](FDD.md) | Contrato | Informar o cliente no corpo ou caminho do cadastro | TRANSCRICAO | [09:32] Larissa |
+| FDD-27 | [docs/FDD.md](FDD.md) | Restrição | A ata também declara um teto de cinco tentativas | TRANSCRICAO | [09:17] Larissa |
+| RF01-CLI | [docs/PRD.md](PRD.md) | Requisito funcional | RF01 usa o cliente indicado explicitamente na requisição | TRANSCRICAO | [09:32] Larissa |
