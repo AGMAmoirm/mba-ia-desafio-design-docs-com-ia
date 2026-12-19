@@ -22,3 +22,7 @@ git diff --exit-code e7f6311 HEAD -- src prisma tests TRANSCRICAO.md docker-comp
 O primeiro comando lista somente o README e documentos Markdown em `docs/`. O segundo termina com código zero. O projeto documenta uma funcionalidade futura. A validação cobre a especificação e as fontes; executar o OMS não comprovaria o comportamento proposto.
 
 A publicação do fork e o envio da URL na plataforma são etapas do aluno.
+
+## Aceite final
+
+Após conferir o commit `110a02a`, o mesmo avaliador concedeu o aceite documental final e confirmou a resolução dos três apontamentos. O ensaio em clone limpo resolveu 125 links locais. A página inicial e a matriz de rastreabilidade servidas pelo Docker retornaram HTTP 200.
