@@ -69,7 +69,7 @@ Os IDs RF, RN, OBJ e EX correspondem aos itens do PRD. As linhas da RFC e do FDD
 | FDD-23 | [docs/FDD.md](FDD.md) | Especificação | CRUD autenticado | TRANSCRICAO | [09:37] Sofia |
 | FDD-24 | [docs/FDD.md](FDD.md) | Especificação | Somente outbound | TRANSCRICAO | [09:02] Marcos |
 | FDD-25 | [docs/FDD.md](FDD.md) | Proposta de observabilidade | Correlacionar etapas pelo ID é proposta do FDD; a fala fundamenta somente o UUID para deduplicação | TRANSCRICAO | [09:25] Diego |
-| COD-1 | [docs/FDD.md](FDD.md) | Integração | order.service.ts | CODIGO | [src/modules/orders/order.service.ts](../src/modules/orders/order.service.ts) |
+| COD-1 | [docs/FDD.md](FDD.md) | Integração | changeStatus preserva transação, estoque, histórico e retorno do pedido atualizado | CODIGO | [src/modules/orders/order.service.ts](../src/modules/orders/order.service.ts) |
 | COD-2 | [docs/FDD.md](FDD.md) | Integração | order.status.ts | CODIGO | [src/modules/orders/order.status.ts](../src/modules/orders/order.status.ts) |
 | COD-3 | [docs/FDD.md](FDD.md) | Integração | schema.prisma | CODIGO | [prisma/schema.prisma](../prisma/schema.prisma) |
 | COD-4 | [docs/FDD.md](FDD.md) | Integração | auth.middleware.ts | CODIGO | [src/middlewares/auth.middleware.ts](../src/middlewares/auth.middleware.ts) |
@@ -78,7 +78,7 @@ Os IDs RF, RN, OBJ e EX correspondem aos itens do PRD. As linhas da RFC e do FDD
 | COD-7 | [docs/FDD.md](FDD.md) | Integração | database.ts | CODIGO | [src/config/database.ts](../src/config/database.ts) |
 | COD-8 | [docs/FDD.md](FDD.md) | Integração | app.ts | CODIGO | [src/app.ts](../src/app.ts) |
 | COD-9 | [docs/FDD.md](FDD.md) | Integração | index.ts | CODIGO | [src/shared/logger/index.ts](../src/shared/logger/index.ts) |
-| COD-10 | [docs/FDD.md](FDD.md) | Integração | order.controller.ts | CODIGO | [src/modules/orders/order.controller.ts](../src/modules/orders/order.controller.ts) |
+| COD-10 | [docs/FDD.md](FDD.md) | Integração | O controller responde HTTP 200 com o pedido atualizado | CODIGO | [src/modules/orders/order.controller.ts](../src/modules/orders/order.controller.ts) |
 | FDD-26 | [docs/FDD.md](FDD.md) | Contrato | Informar o cliente no corpo ou caminho do cadastro | TRANSCRICAO | [09:32] Larissa |
 | FDD-27 | [docs/FDD.md](FDD.md) | Restrição | A ata também declara um teto de cinco tentativas | TRANSCRICAO | [09:17] Larissa |
 | RF01-CLI | [docs/PRD.md](PRD.md) | Requisito funcional | RF01 usa o cliente indicado explicitamente na requisição | TRANSCRICAO | [09:32] Larissa |

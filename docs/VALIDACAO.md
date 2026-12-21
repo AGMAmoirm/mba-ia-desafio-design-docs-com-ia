@@ -26,3 +26,7 @@ A publicação do fork e o envio da URL na plataforma são etapas do aluno.
 ## Aceite final
 
 Após conferir o commit `110a02a`, o mesmo avaliador concedeu o aceite documental final e confirmou a resolução dos três apontamentos. O ensaio em clone limpo resolveu 125 links locais. A página inicial e a matriz de rastreabilidade servidas pelo Docker retornaram HTTP 200.
+
+## Revisão de compatibilidade · 21/12/2026
+
+A seção de dependências e compatibilidade do FDD detalha os efeitos de uma transição sem assinantes, da indisponibilidade do worker, de falhas de persistência e de uma transição inválida. O tracker mantém 78 entradas. As 68 combinações de horário e participante conferem com a transcrição e as 10 referências de código permanecem válidas. A nova ligação entre FDD e tracker elevou o total para 126 links locais verificados. O código, o esquema do banco e a transcrição permanecem intactos.

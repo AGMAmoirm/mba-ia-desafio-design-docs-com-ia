@@ -70,7 +70,20 @@ Mapeamento proposto. Os códigos internos do worker aparecem no diagnóstico de 
 
 O middleware existente atende token inválido e role insuficiente com 401 e 403. Exemplo do envelope de domínio: `{"error":{"code":"WEBHOOK_NOT_FOUND","message":"Webhook não encontrado"}}`.
 
-## Resiliência, observabilidade e compatibilidade
+## Dependências e compatibilidade
+
+A proposta preserva o contrato de `changeStatus` descrito em COD-1, COD-2 e COD-10 do [tracker](TRACKER.md). O serviço continua validando a transição, aplicando as regras de estoque e registrando o histórico. O controller devolve HTTP 200 com o pedido atualizado, incluindo itens, histórico e cliente. Os consumidores atuais não precisam enviar novos campos nem conhecer o estado das entregas.
+
+O cadastro dos endpoints e a outbox precisam estar disponíveis no MySQL antes de habilitar a publicação. O worker depende da mesma base e pode processar a fila depois do commit. A resposta ao cliente independe da disponibilidade do receptor HTTP.
+
+| Cenário de regressão | Resultado esperado |
+| --- | --- |
+| Nenhum endpoint cadastrado, todos inativos ou sem inscrição no novo status | Confirmar a mudança válida com os efeitos atuais e zero entregas na outbox. |
+| Há destinos inscritos, mas o worker está parado | Confirmar a mudança com uma entrega pendente por destino elegível. Ao voltar, o worker processa a fila. |
+| A consulta aos destinos ou a gravação da outbox falha | Reverter a transação, inclusive estoque e histórico. Uma falha de consulta não equivale a uma lista vazia. |
+| A transição é inválida | Preservar o erro de domínio existente e deixar pedido, estoque, histórico e outbox inalterados. |
+
+## Resiliência e observabilidade
 
 O fallback operacional é a DLQ com replay auditado. A seleção inicial por criação favorece a ordem por pedido com um worker. Confirmar se uma entrega antiga em retry deve bloquear as seguintes do mesmo pedido. Também é preciso decidir o destino de pendências após remoção ou desativação do cadastro.
 
